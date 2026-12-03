@@ -38,3 +38,7 @@ Radii: 10 px controls, 16 px panels, 24 px full sections. Spacing on a 4 px grid
 - **Reveal:** Show ask, offered crates, filled crates, fee and net profit in settlement order. Keep the running standings visible.
 - **Results:** Total profit, crates filled, shared places and a finished-game export for the host.
 - **TV (`/tv`):** Pairing form, then public buyer terms, priority, countdown and settlement.
+
+## Artwork
+
+The home image is an original blue-hour harbor photograph generated with the built-in ImageGen tool and encoded locally as `public/harbor-dusk.webp`. The prompt called for a working northern European harbor, a moored ferry and workboats, stacked crates on a timber quay, amber windows and slate-blue open water.

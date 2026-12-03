@@ -1,55 +1,32 @@
 # Harbor Market
 
-Run a harbor stall across five market days. Send one sealed offer per day to the Ferry or Hotel buyers and make the highest profit after fees. The game is for 4–10 seats, with phones as controllers and an optional TV board.
+Harbor Market is an original real-time party game for 4–10 traders. The Ferry and Hotel publish their capacity and price caps each day. Players send one sealed offer per day, pay a fee on every offered crate, and earn credits on filled crates. The game takes 4 minutes 20 seconds once it starts.
 
-Stage 1 has a rules specification, design and quality gate from the party-game template. Read [Game rules](GAME_RULES.md) for settlement and worked examples.
+The sealed pricing premise was inspired by Fish Shop from The Genius. Harbor Market uses its own rules, buyers, allocation, presentation and assets.
 
-## How it works
+## Local play
 
-```
-GAME_RULES.md ──(new-game skill)──► game.profile.json ──┐
-                                                        ├─► scripts/render-nfr.mjs ─► NON_FUNCTIONAL_REQUIREMENTS.md
-nfr/BASELINE.md ────────────────────────────────────────┘
-```
+Use the Node version in .nvmrc. Install dependencies with npm ci, run npm run creds and copy .dev.vars.example to .dev.vars when setting up a new machine. Start the server with npm run dev.
 
-| File | Role |
-| --- | --- |
-| `GAME_RULES.md` | **Input.** The owner writes the game here. Highest authority in the repo. |
-| `game.profile.json` | The rules as numbers and flags (players, rounds, timing, hidden info, languages, TV, MCP…) plus `nfrOverrides` / `nfrAdditions`, each with a reason citing the rules. |
-| `nfr/BASELINE.md` | Shared NFR baseline with `{{placeholders}}` and `if`/`endif` conditions. Edit only to improve every future game. |
-| `NON_FUNCTIONAL_REQUIREMENTS.md` | **Generated.** Baseline filled from the profile, overrides applied (marked †) and listed with reasons. |
-| `AGENTS.md` / `CLAUDE.md` | Agent instructions, order of authority, workflow, rules of the code. |
-| `DECISIONS.md` | Inherited platform decisions + dated game-specific calls. |
-| `DESIGN.md`, `NARRATION.md` | Skeletons to fill per game. |
-| `.claude/skills/new-game/` | The bootstrap procedure (`/new-game` in Claude Code). |
+Open http://localhost:5173, create a room and share the invite link or QR code. For phones on the same network, run npm run dev -- --host and open the server's LAN address on the host device before generating the invite. Use a five-minute, single-use code from **Pair a TV** to connect a display at /tv. The app serves its artwork, scripts and styles locally.
 
-Overrides look like this in `game.profile.json`:
+## MCP play
 
-```json
-"nfrOverrides": {
-  "NFR-PERF-1": { "target": "p95 ≤ 100 ms", "reason": "GAME_RULES §3: holds are decided by milliseconds" },
-  "NFR-UX-7":   { "drop": true, "reason": "GAME_RULES §6: embedded in another site, no own favicon" }
-},
-"nfrAdditions": [
-  { "id": "NFR-GAME-1", "requirement": "Timing does not leak", "target": "Results published on 2.5 s boundaries", "check": "Frame timing test", "reason": "GAME_RULES §5" }
-]
-```
+The local game-local connector is registered in .mcp.json. With MCP_DEV_LOGIN set to 1 in the local .dev.vars, use its tools or run npm run game-local -- list to discover them from a terminal. The CLI passes subsequent commands to the same MCP endpoint.
 
-## Start a new game
+For example, npm run game-local -- get_rules locale=en reads the written rules. After the host enables MCP agents, an agent calls join_room with room and name, keeps the returned token private, and uses get_state, submit_offer or pass, and wait_for_change. Dotted CLI inputs such as offer.buyer=ferry and offer.quantity=2 describe an offer.
 
-1. On GitHub, create a repository from this template (or copy the folder) and clone it. Run `npm install`, then `npm run creds` and fix anything it marks MISSING (you log in; agents never handle credentials).
-2. Write the game in `GAME_RULES.md`. Leave unknowns as `TBD`.
-3. In Claude Code, run `/new-game`. It checks credentials, asks about TBDs, fills the profile, renders the NFR, logs overrides in `DECISIONS.md`, and shows you the result before any code is written.
-4. Approve, then have the agent scaffold the app (`src/engine`, `src/shared`, `src/worker`, `src/client`) against the generated NFR: engine and `/mcp` tools first.
+Finished matches can be exported from the host view. The export contains final selections, public transitions and scores. The TypeScript engine can reproduce the settlements using replaySettlements.
 
-## Definition of done
+## Release and verification
 
-A change is done when the gate passes **and** it was played to the end through the game's own MCP server by subagents. `/playtest` starts the dev server flow: you host through the `game-local` MCP server (`.mcp.json` → `http://localhost:5173/mcp`), 2–4 subagents each take a seat using only the MCP tools, and their reports (errors, rule confusion, hidden-info leaks, stuck rounds) are written to `playtests/YYYY-MM-DD-<topic>.md`. Blocking findings are fixed before merge.
+Run npm run check before merge. The quality gate runs engine coverage, Durable Object tests in workerd, the production build, spec and translation checks, the secret scan, and a five-day browser game with two phones, two bots, and a paired TV. The browser test uses real game deadlines. Install Chromium with npx playwright install chromium when setting up Playwright locally.
 
-## Checks
+Builds from main use Cloudflare Workers Builds. The production game uses the configured Workers custom domain. The production /mcp path requires Cloudflare Access with Managed OAuth. Browser play uses room credentials. The Access issuer and application audience are passed to Wrangler by Workers Builds. The local MCP bypass is for .dev.vars.
 
-```sh
-npm run check
-```
-
-Today it checks that the NFR is rendered and up to date, runs the renderer tests, the third-party licence list and a TruffleHog scan (install TruffleHog 3.100.1 or set `TRUFFLEHOG_PATH`). Once the app is scaffolded, extend `check` with typecheck, Vitest (engine + workerd), `vite build` and Playwright, as the NFR's quality gate describes.
+- [Game rules](GAME_RULES.md)
+- [Design tokens and screens](DESIGN.md)
+- [Generated requirements](NON_FUNCTIONAL_REQUIREMENTS.md)
+- [Playtest reports](playtests/)
+- [Hungarian translation review](TRANSLATION_REVIEW.md)
+- [Third-party licenses](THIRD_PARTY.md)

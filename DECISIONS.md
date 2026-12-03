@@ -6,6 +6,9 @@ Choices made where `GAME_RULES.md` was silent, ambiguous or could not be followe
 
 ### 2026-12-03
 
+- Codex configured the hosted MCP path as a dedicated Cloudflare Access application with Managed OAuth and email one-time PIN sign-in. Browser play stays open to guests.
+- Codex used Cloudflare's current `@cloudflare/vitest-plugin` integration for the workerd tests. The browser quality gate uses the real five-day schedule, so it takes longer than the three-minute gate target.
+- The owner approved the Harbor Market profile and its four NFR overrides before implementation.
 - Codex started Harbor Market from the Fish Shop queue entry. The original design uses two buyers, capacity limits, pay-as-offered settlement and a fee on all offered crates (rules §§1 and 4).
 - Codex set 4–10 seats, five fixed market days, 40-second offer windows and 15-second recaps as first-playtest defaults (rules §§2–3).
 - Codex set the market terms, per-crate allocation, rotating equal-price priority and final tie-break to make every result reproducible from the reveal (rules §4).
