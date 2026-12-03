@@ -7,7 +7,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 
 - **Stack:** Cloudflare Worker + SQLite-backed Durable Objects (WebSocket Hibernation API, alarms), run locally through Vite + `@cloudflare/vite-plugin` (workerd); React SPA; a pure TypeScript game engine shared by client and server; zod for the wire protocol.
 - **Table size (from the rules):** 4–10 seats, up to 8 spectators and 4 TV displays per room. Timing model: `timed-rounds`.
-- **Production domain:** `harbor-market.aroncreates.com` (stage 2). Current stage: 1.
+- **Production domain:** `harbor-market.aroncreates.com` (stage 2). Current stage: 2.
 - **Out of scope:** payments, analytics, accounts for browser play.
 - Each requirement has an ID (`NFR-<area>-<n>`), a measurable target and how it is checked.
 

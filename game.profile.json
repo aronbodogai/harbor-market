@@ -4,7 +4,7 @@
   "slug": "harbor-market",
   "domain": "harbor-market.aroncreates.com",
   "inspiration": "Sealed pricing decisions in Fish Shop (The Genius, season 4, episode 4)",
-  "stage": 1,
+  "stage": 2,
   "players": { "min": 4, "max": 10 },
   "spectators": { "max": 8 },
   "tv": { "enabled": true, "max": 4 },
