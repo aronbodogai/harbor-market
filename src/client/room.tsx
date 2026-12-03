@@ -88,7 +88,7 @@ function HostControls({ view, strings, command, disabled, settings }: {
   }
 
   return <section className="panel host-controls">
-    <h2>{ui.controls}</h2>
+    {settings && <h2>{ui.controls}</h2>}
     <div className="actions">
       {settings && <button type="button" onClick={() => setInvite(true)}>{ui.invite}</button>}
       {settings && <button type="button" disabled={disabled || view.seats.length >= maxSeats}

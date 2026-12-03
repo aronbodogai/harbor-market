@@ -117,7 +117,7 @@ test('plays five days on two phones and a paired TV without leaking sealed offer
     const duration = boundaries.at(-1)!.at - boundaries[0]!.at;
     expect(duration).toBeGreaterThan(257_000);
     expect(duration).toBeLessThan(275_000);
-    await host.getByText('Host controls', { exact: true }).click();
+    await host.locator('summary').filter({ hasText: 'Host controls' }).click();
     const downloading = host.waitForEvent('download');
     await host.getByRole('button', { name: 'Download replay' }).click();
     const file = await downloading;
