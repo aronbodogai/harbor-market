@@ -19,11 +19,16 @@
   "bots": true,
   "languages": { "required": ["en", "hu"], "optional": ["ko"] },
   "gameLanguageLock": true,
-  "narration": false,
+  "narration": true,
   "rulesVideo": false,
   "mcp": true,
   "offlineLan": true,
   "nfrOverrides": {
+    "NFR-UX-4": {
+      "target": "A new player understands the rules in ≤ 2 minutes: written rules and an optional narrated walkthrough on entering a room",
+      "check": "Hallway test with one new player and browser checks for scene controls, captions and audio",
+      "reason": "Owner added a narrated animation to the GAME_RULES §6 presentation for the hosted app."
+    },
     "NFR-PERF-1": {
       "requirement": "Private offer acknowledgement to the acting seat and public phase or settlement updates to all connected screens",
       "check": "Measure actor acknowledgements and public updates separately over a full-room bot game",

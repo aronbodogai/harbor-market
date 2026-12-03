@@ -1,4 +1,43 @@
 {
+  "tutorial": {
+    "animation": "Animation",
+    "written": "Written rules",
+    "play": "Play narration",
+    "pause": "Pause narration",
+    "replay": "Replay walkthrough",
+    "previous": "Previous scene",
+    "next": "Next scene",
+    "scene": "Scene {at} of {total}",
+    "playback": "Narration progress",
+    "audioUnavailable": "Audio could not play. Use the scene controls to continue.",
+    "demo": "Example · Four traders",
+    "sealed": "Sealed offer",
+    "offerTotal": "{quantity} crates × {price}",
+    "lowest": "Lowest ask",
+    "samePrice": "Same price",
+    "left": "{count} crates left",
+    "sold": "{sold} / {offered} sold",
+    "earns": "Revenue",
+    "fees": "Fees",
+    "gross": "{count} credits",
+    "credit": "Narration by ElevenLabs"
+  },
+  "ex": {
+    "s1": "You run a harbor stall for five days. The Ferry and the Hotel each post how many crates they will buy and the highest price they will pay.",
+    "s2": "You have forty seconds to offer one to three crates to one buyer. Ask at least three credits per crate and stay within the buyer’s price cap. You can revise, withdraw, or pass before the deadline. Only you can see your choice until then.",
+    "s3": "When time runs out, buyers fill the lowest asks first. At the same price, they follow the posted priority, taking one crate from each seller in turn. That priority rotates each day.",
+    "s4": "On day one at a four-player table, the Ferry buys five crates. Ada offers three at three credits. Béla offers three at five. The Ferry takes all three of Ada’s crates and two of Béla’s.",
+    "s5": "Every offered crate costs two credits, even if it stays unsold. Ada earns nine and pays six, for three credits of profit. Béla earns ten and pays six, for four. If you pass, you pay nothing.",
+    "s6": "After five days, the trader with the most credits wins. If scores match, the trader who sold more crates ranks higher. If both match, they share the place."
+  },
+  "tutorialTitles": {
+    "s1": "Two buyers",
+    "s2": "Make a sealed offer",
+    "s3": "Lowest asks fill first",
+    "s4": "Five crates to fill",
+    "s5": "Work out the profit",
+    "s6": "The final standings"
+  },
   "ui": {
     "brand": "Harbor Market",
     "homeTitle": "Set your price.",

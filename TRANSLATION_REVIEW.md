@@ -5,6 +5,39 @@ Machine-written Hungarian strings for native-speaker review before a party.
 
 | Key | English | Hungarian |
 | --- | --- | --- |
+| tutorial.animation | Animation | Animáció |
+| tutorial.written | Written rules | Írott szabályok |
+| tutorial.play | Play narration | Narráció lejátszása |
+| tutorial.pause | Pause narration | Narráció szüneteltetése |
+| tutorial.replay | Replay walkthrough | Bemutató újraindítása |
+| tutorial.previous | Previous scene | Előző jelenet |
+| tutorial.next | Next scene | Következő jelenet |
+| tutorial.scene | Scene {at} of {total} | {at}. jelenet / {total} |
+| tutorial.playback | Narration progress | A narráció előrehaladása |
+| tutorial.audioUnavailable | Audio could not play. Use the scene controls to continue. | A hang nem játszható le. A jelenetgombokkal folytathatod. |
+| tutorial.demo | Example · Four traders | Példa · Négy kereskedő |
+| tutorial.sealed | Sealed offer | Titkos ajánlat |
+| tutorial.offerTotal | {quantity} crates × {price} | {quantity} láda × {price} |
+| tutorial.lowest | Lowest ask | Legalacsonyabb ár |
+| tutorial.samePrice | Same price | Azonos ár |
+| tutorial.left | {count} crates left | {count} láda maradt |
+| tutorial.sold | {sold} / {offered} sold | {sold} / {offered} eladva |
+| tutorial.earns | Revenue | Bevétel |
+| tutorial.fees | Fees | Díjak |
+| tutorial.gross | {count} credits | {count} kredit |
+| tutorial.credit | Narration by ElevenLabs | ElevenLabs-narráció |
+| ex.s1 | You run a harbor stall for five days. The Ferry and the Hotel each post how many crates they will buy and the highest price they will pay. | Öt piaci napon át vezetsz egy kikötői standot. A Komp és a Hotel minden nap közzéteszi, hány ládát vesz, és legfeljebb mennyit fizet ládánként. |
+| ex.s2 | You have forty seconds to offer one to three crates to one buyer. Ask at least three credits per crate and stay within the buyer’s price cap. You can revise, withdraw, or pass before the deadline. Only you can see your choice until then. | Negyven másodperced van, hogy egy vevőnek egy, két vagy három ládát ajánlj. Ládánként legalább három kreditet kérj, de maradj az árplafonon belül. A határidőig módosíthatod vagy visszavonhatod az ajánlatot, és passzolhatsz is. Addig csak te látod a választásodat. |
+| ex.s3 | When time runs out, buyers fill the lowest asks first. At the same price, they follow the posted priority, taking one crate from each seller in turn. That priority rotates each day. | Ha lejár az idő, a vevők először a legalacsonyabb árú ajánlatokat teljesítik. Azonos árnál a közzétett sorrendet követik, kereskedőnként egy ládát véve körönként. A sorrend naponta elfordul. |
+| ex.s4 | On day one at a four-player table, the Ferry buys five crates. Ada offers three at three credits. Béla offers three at five. The Ferry takes all three of Ada’s crates and two of Béla’s. | Az első napon négy játékosnál a Komp öt ládát vesz. Ada három ládát kínál három kreditért. Béla hármat kínál öt kreditért. A Komp Ada mindhárom ládáját megveszi, Bélától pedig kettőt vesz. |
+| ex.s5 | Every offered crate costs two credits, even if it stays unsold. Ada earns nine and pays six, for three credits of profit. Béla earns ten and pays six, for four. If you pass, you pay nothing. | Minden felajánlott láda díja két kredit, akkor is, ha nem kel el. Ada kilencet keres és hatot fizet, így a nyeresége három kredit. Béla tízet keres és hatot fizet, így négyet nyer. Ha passzolsz, nincs díj. |
+| ex.s6 | After five days, the trader with the most credits wins. If scores match, the trader who sold more crates ranks higher. If both match, they share the place. | Öt nap után a legtöbb kreditet szerző kereskedő nyer. Azonos pontszámnál az kerül előrébb, aki több ládát adott el. Ha ez is egyezik, megosztják a helyezést. |
+| tutorialTitles.s1 | Two buyers | Két vevő |
+| tutorialTitles.s2 | Make a sealed offer | Titkos ajánlat |
+| tutorialTitles.s3 | Lowest asks fill first | Az olcsóbb ajánlat az első |
+| tutorialTitles.s4 | Five crates to fill | Öt ládára van hely |
+| tutorialTitles.s5 | Work out the profit | Számold ki a nyereséget |
+| tutorialTitles.s6 | The final standings | A végeredmény |
 | ui.brand | Harbor Market | Kikötői piac |
 | ui.homeTitle | Set your price. | Szabd meg az árat. |
 | ui.pitch | Two buyers. Five market days. Make sealed offers, sell your crates and finish with the most credits. | Két vevő. Öt piaci nap. Tegyél titkos ajánlatokat, add el a ládáidat, és gyűjtsd a legtöbb kreditet. |

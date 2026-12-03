@@ -72,9 +72,15 @@ if (vars) report('MCP dev login', vars.MCP_DEV_LOGIN === '1' ? 'ok' : 'missing',
 
 // 6. Audio generator key, only when the rules want narration and clips are still to record
 if (profile.narration) {
+  const clips = profile.languages.required.flatMap(language => {
+    const catalog = file(`src/shared/i18n/${language}.json`);
+    const scenes = existsSync(catalog) ? Object.keys(JSON.parse(readFileSync(catalog, 'utf8')).ex ?? {}) : [];
+    return scenes.length ? scenes.map(scene => existsSync(file(`public/narration/${language}/${scene}.mp3`))) : [false];
+  });
   const key = process.env.ELEVENLABS_API_KEY || vars?.ELEVENLABS_API_KEY;
-  report('ElevenLabs key', key ? 'ok' : 'warn', key ? 'present (value not shown)' : 'not set; needed only to (re)record narration',
-    'add ELEVENLABS_API_KEY to .dev.vars or the OS keychain');
+  if (clips.length && clips.every(Boolean)) report('Narration', 'ok', `${clips.length} prerecorded clips available locally`);
+  else report('ElevenLabs key', key ? 'ok' : 'warn', key ? 'present (value not shown)' : 'not set; needed only to (re)record narration',
+    'use the connected ElevenLabs Studio or add ELEVENLABS_API_KEY to .dev.vars or the OS keychain');
 }
 
 // 7. Secret scanner used by the gate

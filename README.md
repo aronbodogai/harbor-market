@@ -10,6 +10,8 @@ Use the Node version in .nvmrc. Install dependencies with npm ci, run npm run cr
 
 Open http://localhost:5173, create a room and share the invite link or QR code. For phones on the same network, run npm run dev -- --host and open the server's LAN address on the host device before generating the invite. Use a five-minute, single-use code from **Pair a TV** to connect a display at /tv. The app serves its artwork, scripts and styles locally.
 
+**How to play** includes six animated scenes with optional English or Hungarian narration, matching captions, and a written rules tab. The [narration manifest](NARRATION.md) records the script and voice credits.
+
 ## MCP play
 
 The local game-local connector is registered in .mcp.json. With MCP_DEV_LOGIN set to 1 in the local .dev.vars, use its tools or run npm run game-local -- list to discover them from a terminal. The CLI passes subsequent commands to the same MCP endpoint.

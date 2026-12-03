@@ -13,13 +13,19 @@ export function localize(language: Language) {
   const number = (value: number) => integers[language].format(value);
   return {
     ...catalog,
+    language,
     number,
     seconds: (value: number) => twoDigits[language].format(value),
-    text: (key: keyof Copy, params: Params) => catalog.ui[key].replace(/\{(\w+)\}/g, (match, name: string) => {
-      const value = params[name];
-      return typeof value === 'number' ? number(value) : value ?? match;
-    }),
+    guide: (key: keyof typeof catalogs.en.tutorial, params: Params) => format(catalog.tutorial[key], params, number),
+    text: (key: keyof Copy, params: Params) => format(catalog.ui[key], params, number),
   };
+}
+
+function format(template: string, params: Params, number: (value: number) => string) {
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => {
+    const value = params[name];
+    return typeof value === 'number' ? number(value) : value ?? match;
+  });
 }
 
 export type Strings = ReturnType<typeof localize>;

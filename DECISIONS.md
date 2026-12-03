@@ -6,6 +6,8 @@ Choices made where `GAME_RULES.md` was silent, ambiguous or could not be followe
 
 ### 2026-12-03
 
+- The owner approved making the Harbor Market repository public and requiring a pull request with green CI before updating `main`.
+- The owner requested a narrated how-to-play animation, superseding the text-only presentation in GAME_RULES §6 for the hosted app. The animation uses six captioned scenes alongside the written rules (NFR-UX-4).
 - Codex configured the hosted MCP path as a dedicated Cloudflare Access application with Managed OAuth and email one-time PIN sign-in. Browser play stays open to guests.
 - Codex used Cloudflare's current `@cloudflare/vitest-plugin` integration for the workerd tests. The browser quality gate uses the real five-day schedule, so it takes longer than the three-minute gate target.
 - The owner approved the Harbor Market profile and its four NFR overrides before implementation.

@@ -5,7 +5,8 @@ import type { View } from '../shared/projection';
 import { version } from '../../package.json';
 import { Home, LanguageSelect, PairDisplay } from './home';
 import { loadSession } from './room-link';
-import { RoomScreen, Rules } from './room';
+import { RoomScreen } from './room';
+import { Rules } from './tutorial';
 import { localize } from './text';
 import './style.css';
 
@@ -33,7 +34,7 @@ function App() {
   const [language, setLanguage] = useState(preference);
   const [gameLanguage, setGameLanguage] = useState<Language | null>(null);
   const [locked, setLocked] = useState(false);
-  const [rules, setRules] = useState(false);
+  const [rules, setRules] = useState(url.searchParams.get('guide') === '1');
   const [unexpected, setUnexpected] = useState(false);
   const locale = gameLanguage ?? language;
   const strings = localize(locale);

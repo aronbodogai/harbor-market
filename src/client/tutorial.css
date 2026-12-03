@@ -1,0 +1,71 @@
+.rules-guide { gap: .75rem; }
+.guide-tabs, .guide-controls { display: grid; align-items: stretch; gap: .45rem; }
+.guide-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .2rem; background: var(--inset); border-radius: var(--control); }
+.guide-tabs button { border-color: transparent; background: transparent; }
+.guide-tabs button[aria-pressed="true"] { border-color: var(--border); background: var(--surface); color: var(--indigo); }
+.guide-written, .guide-walkthrough { display: grid; gap: .8rem; }
+.guide-written { padding-inline: .125rem; }
+.guide-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .8rem; }
+.guide-heading h3 { font-size: 1.12rem; }
+.guide-stage {
+  min-height: 172px;
+  padding: clamp(10px, 3vw, 18px);
+  display: grid;
+  align-content: center;
+  gap: .55rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--panel);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 18px, color-mix(in srgb, var(--accent) 10%, transparent) 18px 19px),
+    var(--inset);
+  color: var(--text);
+  animation: guide-enter .24s ease-out both;
+}
+.guide-demo { color: var(--accent); }
+.guide-buyers, .guide-sealed, .guide-queue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.guide-board {
+  background: var(--surface); color: var(--text);
+  padding: clamp(8px, 2.4vw, 14px); border: 1px solid var(--border); border-radius: var(--control);
+  display: grid; align-content: start; gap: .45rem; overflow-wrap: anywhere;
+}
+.guide-board strong { display: flex; align-items: center; gap: .38rem; }
+.guide-board dl { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: .25rem .45rem; }
+.guide-board dt { color: var(--muted); font-size: clamp(.67rem, 2vw, .84rem); }
+.guide-board dd, .guide-board .guide-clock { font: inherit; font-size: clamp(1.05rem, 4vw, 1.65rem); font-weight: var(--strong); font-variant-numeric: tabular-nums; }
+.guide-board .guide-clock { color: var(--accent); font-size: clamp(1.3rem, 5vw, 2.2rem); }
+.guide-board .guide-profit { color: var(--accent); }
+.guide-offer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.guide-queue ol { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; }
+.guide-queue li { border: 1px solid var(--border); padding: .16rem .38rem; border-radius: 6px; font-size: .82rem; }
+.guide-queue li.guide-highlight { border-color: var(--accent); }
+.guide-highlight { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.guide-row { display: grid; align-items: center; gap: .3rem .6rem; padding: .38rem .45rem; border-radius: 6px; }
+.guide-fill .guide-row { grid-template-columns: minmax(36px, .7fr) auto minmax(58px, 1fr); }
+.guide-fill .guide-row:first-child { grid-template-columns: 1fr auto; border-bottom: 1px solid var(--border); }
+.guide-row > :last-child { justify-self: end; }
+.guide-rank { grid-template-columns: .65fr 1.3fr 1fr .9fr; font-variant-numeric: tabular-nums; }
+.guide-rank:first-child { color: var(--muted); font-size: .76rem; }
+.guide-crates { display: flex; gap: .24rem; width: max-content; }
+.guide-crate {
+  display: block; position: relative; width: clamp(13px, 5vw, 27px); aspect-ratio: 1; border-radius: 3px;
+  border: 1px dashed var(--muted); background: var(--inset);
+}
+.guide-crate.filled { border: 1px solid var(--accent); background:
+  linear-gradient(135deg, transparent 45%, color-mix(in srgb, var(--accent) 45%, transparent) 46%, color-mix(in srgb, var(--accent) 45%, transparent) 53%, transparent 54%),
+  color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.guide-caption { min-height: 3.2em; }
+.guide-progress { width: 100%; height: 7px; color: var(--accent); accent-color: var(--accent); }
+.guide-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr); }
+.guide-controls button { padding: .4rem clamp(4px, 2vw, 12px); line-height: 1.2; }
+.guide-credit { font-size: .76rem; color: var(--muted); }
+@keyframes guide-enter { from { opacity: .6; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 425px) {
+  .guide-board dl { grid-auto-flow: row; }
+  .guide-board dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem; }
+  .guide-controls button { font-size: .82rem; }
+  .guide-caption, .guide-row { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-stage { animation: none; }
+}

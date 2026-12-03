@@ -1,4 +1,43 @@
 {
+  "tutorial": {
+    "animation": "Animáció",
+    "written": "Írott szabályok",
+    "play": "Narráció lejátszása",
+    "pause": "Narráció szüneteltetése",
+    "replay": "Bemutató újraindítása",
+    "previous": "Előző jelenet",
+    "next": "Következő jelenet",
+    "scene": "{at}. jelenet / {total}",
+    "playback": "A narráció előrehaladása",
+    "audioUnavailable": "A hang nem játszható le. A jelenetgombokkal folytathatod.",
+    "demo": "Példa · Négy kereskedő",
+    "sealed": "Titkos ajánlat",
+    "offerTotal": "{quantity} láda × {price}",
+    "lowest": "Legalacsonyabb ár",
+    "samePrice": "Azonos ár",
+    "left": "{count} láda maradt",
+    "sold": "{sold} / {offered} eladva",
+    "earns": "Bevétel",
+    "fees": "Díjak",
+    "gross": "{count} kredit",
+    "credit": "ElevenLabs-narráció"
+  },
+  "ex": {
+    "s1": "Öt piaci napon át vezetsz egy kikötői standot. A Komp és a Hotel minden nap közzéteszi, hány ládát vesz, és legfeljebb mennyit fizet ládánként.",
+    "s2": "Negyven másodperced van, hogy egy vevőnek egy, két vagy három ládát ajánlj. Ládánként legalább három kreditet kérj, de maradj az árplafonon belül. A határidőig módosíthatod vagy visszavonhatod az ajánlatot, és passzolhatsz is. Addig csak te látod a választásodat.",
+    "s3": "Ha lejár az idő, a vevők először a legalacsonyabb árú ajánlatokat teljesítik. Azonos árnál a közzétett sorrendet követik, kereskedőnként egy ládát véve körönként. A sorrend naponta elfordul.",
+    "s4": "Az első napon négy játékosnál a Komp öt ládát vesz. Ada három ládát kínál három kreditért. Béla hármat kínál öt kreditért. A Komp Ada mindhárom ládáját megveszi, Bélától pedig kettőt vesz.",
+    "s5": "Minden felajánlott láda díja két kredit, akkor is, ha nem kel el. Ada kilencet keres és hatot fizet, így a nyeresége három kredit. Béla tízet keres és hatot fizet, így négyet nyer. Ha passzolsz, nincs díj.",
+    "s6": "Öt nap után a legtöbb kreditet szerző kereskedő nyer. Azonos pontszámnál az kerül előrébb, aki több ládát adott el. Ha ez is egyezik, megosztják a helyezést."
+  },
+  "tutorialTitles": {
+    "s1": "Két vevő",
+    "s2": "Titkos ajánlat",
+    "s3": "Az olcsóbb ajánlat az első",
+    "s4": "Öt ládára van hely",
+    "s5": "Számold ki a nyereséget",
+    "s6": "A végeredmény"
+  },
   "ui": {
     "brand": "Kikötői piac",
     "homeTitle": "Szabd meg az árat.",

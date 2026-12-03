@@ -19,6 +19,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-PERF-2 | Round resolution (bots act + engine settle + broadcast) | ≤ 100 ms server time with 10 seats | Timer around the settle path in a Vitest run |
 | NFR-PERF-3 | First load of the SPA on a phone over LAN | Interactive in ≤ 3 s; JS ≤ 300 KB gzip | `vite build` size report; phone stopwatch |
 | NFR-PERF-4 | Animations and timers | 60 fps on a mid-range phone; honour `prefers-reduced-motion` | Browser performance panel with both motion settings |
+| NFR-PERF-5 | Narration and audio start after pressing play | ≤ 500 ms; clips ≤ 250 KB each | File sizes; manual check on a phone |
 | NFR-PERF-6 | Client messages per socket | ≤ 20 per second; excess dropped with an error code | Durable Object test that floods one socket |
 
 ## Capacity and scalability
@@ -62,7 +63,7 @@ Precedence: **GAME_RULES.md** overrules the overrides in `game.profile.json`, wh
 | NFR-UX-1 | Screen sizes | Phone from 360 px, PC up to 1920 px, TV at 1920×1080 read from 3 m; no horizontal scroll | Device emulation at 360, 1440 and 1920 px |
 | NFR-UX-2 | Accessibility | WCAG 2.2 AA contrast; keyboard reachable; labelled icon buttons; state never shown by colour alone | axe scan; keyboard-only playthrough |
 | NFR-UX-3 | Design system | `DESIGN.md` is the visual source of truth: tokens on `:root`, dark and light mode, indigo only for interactive elements | Visual review in both schemes |
-| NFR-UX-4 | Onboarding | A new player understands the rules in ≤ 2 minutes: written rules on entering a room | Hallway test with one new player |
+| NFR-UX-4 † | Onboarding | A new player understands the rules in ≤ 2 minutes: written rules and an optional narrated walkthrough on entering a room | Hallway test with one new player and browser checks for scene controls, captions and audio |
 | NFR-UX-5 | Dialogs | Every pop-up closes with Close, Escape and a click outside, except the one-time rules gate | Manual check per dialog |
 | NFR-UX-6 | Touch targets | ≥ 44×44 px on phones | Device emulation measurement |
 | NFR-UX-7 | Favicon | Transparent background, legible on light and dark tabs; 16, 32 and 48 px | Inspect the served icon on both surfaces |
@@ -128,6 +129,8 @@ An AI agent can play a whole game with no browser, under the same rules and info
 
 | ID | Requirement | Target | Check |
 | --- | --- | --- | --- |
+| NFR-LIC-1 | Generated audio | Narration and audio generated once, stored locally, listed with voice, model and date in `NARRATION.md` | File list matches the manifest |
+| NFR-LIC-2 | Generator terms | The generator's plan and attribution rules cover the intended distribution | Terms checked when the plan changes |
 | NFR-LIC-3 | Original content | Credit the inspiration (Sealed pricing decisions in Fish Shop (The Genius, season 4, episode 4)); no copied names, art or music | Review names and assets before release |
 | NFR-LIC-4 | Fonts and libraries | Every bundled font and package licence allows redistribution; listed in `THIRD_PARTY.md` | `node scripts/third-party.mjs --check` |
 | NFR-LIC-5 | No runtime dependencies | No external requests while playing | Same as NFR-SEC-6 |
@@ -183,6 +186,7 @@ Rows marked † differ from the baseline.
 
 | ID | Change | Reason |
 | --- | --- | --- |
+| NFR-UX-4 | Changed | Owner added a narrated animation to the GAME_RULES §6 presentation for the hosted app. |
 | NFR-PERF-1 | Changed | GAME_RULES §5 limits offer acknowledgements to the acting seat. |
 | NFR-GAME-1 | Added | GAME_RULES §§3 and 5 protect simultaneous offers. |
 | NFR-GAME-2 | Added | GAME_RULES §§4.2–4.4 define a public audit trail. |

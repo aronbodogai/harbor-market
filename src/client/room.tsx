@@ -6,21 +6,12 @@ import type { Ack, ErrorCode } from '../shared/protocol';
 import { type Intent, type Session, RoomError, clearSession, loadSession, roomHref, useRoomSocket } from './room-link';
 import { Markets, MarketHeading, OfferEditor, SettlementTable, Standings } from './market';
 import { Dialog } from './dialog';
+import { Rules } from './tutorial';
 import { LanguageSelect } from './home';
 import { localize, type Strings } from './text';
 
 type Command = (action: Intent) => Promise<Ack | undefined>;
 const rulesKey = 'harbor-market:rules-read';
-
-function Rules({ strings, close, required }: { strings: Strings; close: () => void; required: boolean }) {
-  return <Dialog title={strings.ui.rules} close={close} required={required}>
-    <div className="rules-body">{strings.rules.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
-    <div className="dialog-actions"><button type="button" className="primary" onClick={close}>
-      {required ? strings.ui.acceptRules : strings.ui.close}</button></div>
-  </Dialog>;
-}
-
-export { Rules };
 
 function Invite({ room, strings, close }: { room: string; strings: Strings; close: () => void }) {
   const [qr, setQr] = useState('');
