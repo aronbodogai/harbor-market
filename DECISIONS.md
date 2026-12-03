@@ -4,7 +4,24 @@ Choices made where `GAME_RULES.md` was silent, ambiguous or could not be followe
 
 ## Game-specific
 
-<!-- The new-game skill adds a dated section here: one line per NFR override (ID, change, rules section) and per rule interpretation. -->
+### 2026-12-03
+
+- The owner approved making the Harbor Market repository public and requiring a pull request with green CI before updating `main`.
+- The owner requested a narrated how-to-play animation, superseding the text-only presentation in GAME_RULES §6 for the hosted app. The animation uses six captioned scenes alongside the written rules (NFR-UX-4).
+- Codex configured the hosted MCP path as a dedicated Cloudflare Access application with Managed OAuth and email one-time PIN sign-in. Browser play stays open to guests.
+- Codex used Cloudflare's current `@cloudflare/vitest-plugin` integration for the workerd tests. The browser quality gate uses the real five-day schedule, so it takes longer than the three-minute gate target.
+- The owner approved the Harbor Market profile and its four NFR overrides before implementation.
+- Codex started Harbor Market from the Fish Shop queue entry. The original design uses two buyers, capacity limits, pay-as-offered settlement and a fee on all offered crates (rules §§1 and 4).
+- Codex set 4–10 seats, five fixed market days, 40-second offer windows and 15-second recaps as first-playtest defaults (rules §§2–3).
+- Codex set the market terms, per-crate allocation, rotating equal-price priority and final tie-break to make every result reproducible from the reveal (rules §4).
+- Codex chose automatic passes for missing offers, preserved accepted offers across reconnects and kept frozen midgame seats in the standings (rules §4).
+- Codex kept revisions and exact submission times private after the game while making settled final choices replayable (rules §§4.4 and 5).
+- Codex selected written English and Hungarian rules for stage 1, with Korean optional and the game language locked at Start (rules §6).
+- Codex used `harbor-market.aroncreates.com` as a provisional stage 2 domain (rules §1).
+- NFR-PERF-1 measures private acknowledgements and public updates separately under the same latency target (rules §5).
+- NFR-GAME-1 checks fixed-window offer privacy through WebSocket and MCP (rules §§3 and 5).
+- NFR-GAME-2 checks deterministic allocation and settlement replay (rules §§4.2–4.4).
+- NFR-GAME-3 requires four player seats in the end-to-end game (rules §2).
 
 ## Inherited from the template (2026-12-03)
 

@@ -1,0 +1,761 @@
+{
+  "format": "harbor-market-game-v1",
+  "seed": 3736969050,
+  "seats": [
+    {
+      "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+      "name": "Kikötőmester",
+      "kind": "human",
+      "frozen": false
+    },
+    {
+      "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+      "name": "Sirály",
+      "kind": "bot",
+      "frozen": false
+    },
+    {
+      "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+      "name": "Sügér",
+      "kind": "bot",
+      "frozen": true
+    },
+    {
+      "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+      "name": "Daru",
+      "kind": "agent",
+      "frozen": false
+    },
+    {
+      "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+      "name": "Köd",
+      "kind": "agent",
+      "frozen": false
+    },
+    {
+      "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+      "name": "Dagály",
+      "kind": "agent",
+      "frozen": false
+    }
+  ],
+  "transitions": [
+    {
+      "phase": "offer",
+      "day": 1,
+      "at": 1796306940028
+    },
+    {
+      "phase": "reveal",
+      "day": 1,
+      "at": 1796306980028
+    },
+    {
+      "phase": "offer",
+      "day": 2,
+      "at": 1796306995028
+    },
+    {
+      "phase": "reveal",
+      "day": 2,
+      "at": 1796307035028
+    },
+    {
+      "phase": "offer",
+      "day": 3,
+      "at": 1796307050028
+    },
+    {
+      "phase": "reveal",
+      "day": 3,
+      "at": 1796307090028
+    },
+    {
+      "phase": "offer",
+      "day": 4,
+      "at": 1796307105028
+    },
+    {
+      "phase": "reveal",
+      "day": 4,
+      "at": 1796307145028
+    },
+    {
+      "phase": "offer",
+      "day": 5,
+      "at": 1796307160028
+    },
+    {
+      "phase": "finished",
+      "day": 5,
+      "at": 1796307200028
+    }
+  ],
+  "settlements": [
+    {
+      "day": 1,
+      "terms": [
+        {
+          "buyer": "ferry",
+          "cap": 6,
+          "capacity": 7,
+          "priority": [
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47"
+          ]
+        },
+        {
+          "buyer": "hotel",
+          "cap": 9,
+          "capacity": 4,
+          "priority": [
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30"
+          ]
+        }
+      ],
+      "fills": [
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 3,
+            "price": 3
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 3
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 2,
+            "price": 3
+          },
+          "filled": 2,
+          "fee": 4,
+          "profit": 2
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 1,
+            "price": 5
+          },
+          "filled": 1,
+          "fee": 2,
+          "profit": 3
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 1,
+            "price": 5
+          },
+          "filled": 1,
+          "fee": 2,
+          "profit": 3
+        },
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 2,
+            "price": 6
+          },
+          "filled": 2,
+          "fee": 4,
+          "profit": 8
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 3,
+            "price": 9
+          },
+          "filled": 1,
+          "fee": 6,
+          "profit": 3
+        }
+      ],
+      "standings": [
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "score": 8,
+          "filled": 2,
+          "rank": 1
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "score": 3,
+          "filled": 3,
+          "rank": 2
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "score": 3,
+          "filled": 1,
+          "rank": 3
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "score": 3,
+          "filled": 1,
+          "rank": 3
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "score": 3,
+          "filled": 1,
+          "rank": 3
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "score": 2,
+          "filled": 2,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "terms": [
+        {
+          "buyer": "ferry",
+          "cap": 7,
+          "capacity": 8,
+          "priority": [
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75"
+          ]
+        },
+        {
+          "buyer": "hotel",
+          "cap": 8,
+          "capacity": 3,
+          "priority": [
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da"
+          ]
+        }
+      ],
+      "fills": [
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 3,
+            "price": 3
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 3
+        },
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 3,
+            "price": 5
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 9
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 1,
+            "price": 3
+          },
+          "filled": 1,
+          "fee": 2,
+          "profit": 1
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 2,
+            "price": 5
+          },
+          "filled": 2,
+          "fee": 4,
+          "profit": 6
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "offer": null,
+          "filled": 0,
+          "fee": 0,
+          "profit": 0
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "offer": null,
+          "filled": 0,
+          "fee": 0,
+          "profit": 0
+        }
+      ],
+      "standings": [
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "score": 17,
+          "filled": 5,
+          "rank": 1
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "score": 9,
+          "filled": 3,
+          "rank": 2
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "score": 6,
+          "filled": 6,
+          "rank": 3
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "score": 3,
+          "filled": 3,
+          "rank": 4
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "score": 3,
+          "filled": 1,
+          "rank": 5
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "score": 3,
+          "filled": 1,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "terms": [
+        {
+          "buyer": "ferry",
+          "cap": 5,
+          "capacity": 9,
+          "priority": [
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77"
+          ]
+        },
+        {
+          "buyer": "hotel",
+          "cap": 9,
+          "capacity": 4,
+          "priority": [
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5"
+          ]
+        }
+      ],
+      "fills": [
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 2,
+            "price": 3
+          },
+          "filled": 2,
+          "fee": 4,
+          "profit": 2
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 2,
+            "price": 4
+          },
+          "filled": 2,
+          "fee": 4,
+          "profit": 4
+        },
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 3,
+            "price": 5
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 9
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 3,
+            "price": 5
+          },
+          "filled": 2,
+          "fee": 6,
+          "profit": 4
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 2,
+            "price": 3
+          },
+          "filled": 2,
+          "fee": 4,
+          "profit": 2
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "offer": null,
+          "filled": 0,
+          "fee": 0,
+          "profit": 0
+        }
+      ],
+      "standings": [
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "score": 26,
+          "filled": 8,
+          "rank": 1
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "score": 13,
+          "filled": 5,
+          "rank": 2
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "score": 8,
+          "filled": 8,
+          "rank": 3
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "score": 7,
+          "filled": 3,
+          "rank": 4
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "score": 5,
+          "filled": 5,
+          "rank": 5
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "score": 3,
+          "filled": 1,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "terms": [
+        {
+          "buyer": "ferry",
+          "cap": 6,
+          "capacity": 6,
+          "priority": [
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30"
+          ]
+        },
+        {
+          "buyer": "hotel",
+          "cap": 8,
+          "capacity": 5,
+          "priority": [
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47"
+          ]
+        }
+      ],
+      "fills": [
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 3,
+            "price": 5
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 9
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 3,
+            "price": 3
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 3
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 1,
+            "price": 3
+          },
+          "filled": 1,
+          "fee": 2,
+          "profit": 1
+        },
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 3,
+            "price": 6
+          },
+          "filled": 1,
+          "fee": 6,
+          "profit": 0
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 3,
+            "price": 7
+          },
+          "filled": 0,
+          "fee": 6,
+          "profit": -6
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "offer": null,
+          "filled": 0,
+          "fee": 0,
+          "profit": 0
+        }
+      ],
+      "standings": [
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "score": 26,
+          "filled": 9,
+          "rank": 1
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "score": 22,
+          "filled": 8,
+          "rank": 2
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "score": 11,
+          "filled": 11,
+          "rank": 3
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "score": 6,
+          "filled": 6,
+          "rank": 4
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "score": 3,
+          "filled": 1,
+          "rank": 5
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "score": 1,
+          "filled": 3,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "terms": [
+        {
+          "buyer": "ferry",
+          "cap": 7,
+          "capacity": 8,
+          "priority": [
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da"
+          ]
+        },
+        {
+          "buyer": "hotel",
+          "cap": 9,
+          "capacity": 4,
+          "priority": [
+            "6b76257f-972c-4982-88f6-11c5003e2e77",
+            "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+            "64387637-7845-4a52-95f9-2f6152ae37da",
+            "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+            "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+            "283a3b55-daf9-439a-8cb0-d6bf9c719b75"
+          ]
+        }
+      ],
+      "fills": [
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 2,
+            "price": 3
+          },
+          "filled": 2,
+          "fee": 4,
+          "profit": 2
+        },
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "offer": {
+            "buyer": "ferry",
+            "quantity": 3,
+            "price": 6
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 12
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 3,
+            "price": 3
+          },
+          "filled": 3,
+          "fee": 6,
+          "profit": 3
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 1,
+            "price": 5
+          },
+          "filled": 1,
+          "fee": 2,
+          "profit": 3
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "offer": {
+            "buyer": "hotel",
+            "quantity": 3,
+            "price": 9
+          },
+          "filled": 0,
+          "fee": 6,
+          "profit": -6
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "offer": null,
+          "filled": 0,
+          "fee": 0,
+          "profit": 0
+        }
+      ],
+      "standings": [
+        {
+          "id": "8cf67b09-7c12-4910-9ab9-cae10438ea30",
+          "score": 38,
+          "filled": 12,
+          "rank": 1
+        },
+        {
+          "id": "01b2ac3a-b94e-469a-83b3-b77c7a6afd47",
+          "score": 25,
+          "filled": 9,
+          "rank": 2
+        },
+        {
+          "id": "6b76257f-972c-4982-88f6-11c5003e2e77",
+          "score": 14,
+          "filled": 14,
+          "rank": 3
+        },
+        {
+          "id": "80e8fbb5-2eac-4111-baea-4d86dcd9fda5",
+          "score": 8,
+          "filled": 8,
+          "rank": 4
+        },
+        {
+          "id": "64387637-7845-4a52-95f9-2f6152ae37da",
+          "score": 3,
+          "filled": 1,
+          "rank": 5
+        },
+        {
+          "id": "283a3b55-daf9-439a-8cb0-d6bf9c719b75",
+          "score": -5,
+          "filled": 3,
+          "rank": 6
+        }
+      ]
+    }
+  ]
+}

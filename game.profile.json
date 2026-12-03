@@ -1,15 +1,15 @@
 {
   "$comment": "Derived from GAME_RULES.md by the new-game skill. Every value here fills a placeholder in nfr/BASELINE.md. nfrOverrides and nfrAdditions let the game rules overrule the baseline; each needs a reason that cites GAME_RULES.md.",
-  "name": "Untitled Party Game",
-  "slug": "untitled",
-  "domain": "untitled.example.com",
-  "inspiration": "",
-  "stage": 1,
-  "players": { "min": 2, "max": 16 },
+  "name": "Harbor Market",
+  "slug": "harbor-market",
+  "domain": "harbor-market.aroncreates.com",
+  "inspiration": "Sealed pricing decisions in Fish Shop (The Genius, season 4, episode 4)",
+  "stage": 2,
+  "players": { "min": 4, "max": 10 },
   "spectators": { "max": 8 },
   "tv": { "enabled": true, "max": 4 },
-  "rounds": { "count": 24, "hardCap": 24 },
-  "maxGameHours": 4,
+  "rounds": { "count": 5, "hardCap": 5 },
+  "maxGameHours": 0.25,
   "lobbyIdleMinutes": 30,
   "timing": "timed-rounds",
   "latencyP95Ms": 250,
@@ -20,9 +20,42 @@
   "languages": { "required": ["en", "hu"], "optional": ["ko"] },
   "gameLanguageLock": true,
   "narration": true,
-  "rulesVideo": true,
+  "rulesVideo": false,
   "mcp": true,
   "offlineLan": true,
-  "nfrOverrides": {},
-  "nfrAdditions": []
+  "nfrOverrides": {
+    "NFR-UX-4": {
+      "target": "A new player understands the rules in ≤ 2 minutes: written rules and an optional narrated walkthrough on entering a room",
+      "check": "Hallway test with one new player and browser checks for scene controls, captions and audio",
+      "reason": "Owner added a narrated animation to the GAME_RULES §6 presentation for the hosted app."
+    },
+    "NFR-PERF-1": {
+      "requirement": "Private offer acknowledgement to the acting seat and public phase or settlement updates to all connected screens",
+      "check": "Measure actor acknowledgements and public updates separately over a full-room bot game",
+      "reason": "GAME_RULES §5 limits offer acknowledgements to the acting seat."
+    }
+  },
+  "nfrAdditions": [
+    {
+      "id": "NFR-GAME-1",
+      "requirement": "Fixed offer window with private activity",
+      "target": "No offer activity in another seat or public projection during the 40-second window. Publish settlement only when the server closes the window.",
+      "check": "Scan WebSocket and MCP frames through submit, replace, withdraw and deadline.",
+      "reason": "GAME_RULES §§3 and 5 protect simultaneous offers."
+    },
+    {
+      "id": "NFR-GAME-2",
+      "requirement": "Deterministic allocation",
+      "target": "Reproduce every fill, fee, score and tie-break from published terms, priorities and final selections.",
+      "check": "Replay the worked examples and compare the results of a complete exported game.",
+      "reason": "GAME_RULES §§4.2–4.4 define a public audit trail."
+    },
+    {
+      "id": "NFR-GAME-3",
+      "requirement": "Legal end-to-end room",
+      "target": "At least four player seats in the end-to-end game. Two seats may be occupied by bots.",
+      "check": "Complete a Playwright game with two human seats, two bots and a paired TV.",
+      "reason": "GAME_RULES §2 requires four player seats."
+    }
+  ]
 }
