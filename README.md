@@ -1,8 +1,8 @@
-# Party game template
+# Harbor Market
 
-Starting point for small real-time party games in the style of **Mystery Stock Market** (`stocks`) and **Time Budget** (`timebudget`): phones are the controllers, any browser can be the TV board, one Cloudflare Worker with Durable Objects runs everything.
+Run a harbor stall across five market days. Send one sealed offer per day to the Ferry or Hotel buyers and make the highest profit after fees. The game is for 4–10 seats, with phones as controllers and an optional TV board.
 
-The template carries the generic parts — agent instructions, the non-functional requirements, inherited platform decisions, design and narration skeletons, CI and the quality-gate scripts. The **game rules are the input**, and they can overrule the NFR baseline.
+Stage 1 has a rules specification, design and quality gate from the party-game template. Read [Game rules](GAME_RULES.md) for settlement and worked examples.
 
 ## How it works
 

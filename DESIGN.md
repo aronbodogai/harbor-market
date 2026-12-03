@@ -1,8 +1,6 @@
-# {{GAME_NAME}} design system
+# Harbor Market design system
 
-<!-- Fill from GAME_RULES.md §6 "Visual mood". Keep the structure; replace the values. -->
-
-One-paragraph description of the mood (e.g. "a stopwatch: tabular digits, fine tick marks, restrained amber"). Prefer system fonts so the game works offline on the LAN.
+A harbor dispatch board with two buyers side by side on the TV. Sea-glass accents highlight the market phase and results. Tabular figures align capacities, offers and fills. Phones use a single-column form with system fonts for offline LAN play.
 
 ## Tokens
 
@@ -18,7 +16,7 @@ Define on `:root`. Start from the device's colour preference and persist a local
 | Primary text | `#f3f3fa` | `#1b1d2b` |
 | Secondary text | `#b8bcd0` | `#55596c` |
 | Interactive indigo | `#a9a9ff` | `#4b42bd` |
-| Game accent | TBD | TBD |
+| Game accent | `#71d8cf` | `#0e6667` |
 | Connected | `#96e0c0` | `#135f45` |
 
 Radii: 10 px controls, 16 px panels, 24 px full sections. Spacing on a 4 px grid.
@@ -36,6 +34,7 @@ Radii: 10 px controls, 16 px panels, 24 px full sections. Spacing on a 4 px grid
 
 - **Home:** premise, limits, create or join.
 - **Lobby:** room code centred; host reveals invite link + QR, pairs a TV, adds bots, picks the game language, starts.
-- **Game:** TBD from the rules.
-- **Results:** ranking, tie-breaks explained, export for the host.
-- **TV (`/tv`):** pairing form, then the public board.
+- **Game:** Day and timer above the buyer cards. A player selects one buyer, adjusts crates and price, reviews the fee, and submits or passes. Show that seat's accepted choice privately and keep the edit action available until the deadline.
+- **Reveal:** Show ask, offered crates, filled crates, fee and net profit in settlement order. Keep the running standings visible.
+- **Results:** Total profit, crates filled, shared places and a finished-game export for the host.
+- **TV (`/tv`):** Pairing form, then public buyer terms, priority, countdown and settlement.
