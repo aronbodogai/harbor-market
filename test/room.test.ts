@@ -3,7 +3,7 @@ import { evictDurableObject, runDurableObjectAlarm, runInDurableObject } from 'c
 import { describe, expect, it } from 'vitest';
 import worker from '../src/worker';
 import type { Env } from '../src/worker/env';
-import type { Admission, ServerMessage } from '../src/shared/protocol';
+import type { Admission, ServerMessage, Snapshot } from '../src/shared/protocol';
 import { replaySettlements } from '../src/engine/game';
 
 const bindings = env as Env;
@@ -120,6 +120,24 @@ describe('room runtime', () => {
     } finally {
       peer.ws.close();
     }
+  });
+
+  it('timestamps unchanged MCP waits at the time of the reply', async () => {
+    const actor = crypto.randomUUID();
+    const { room, token } = await post('/api/rooms', {}, actor);
+    async function call(name: string, args: object) {
+      const response = await request('/mcp', {
+        jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args },
+      }, { 'CF-Connecting-IP': actor, 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' });
+      expect(response.status).toBe(200);
+      const message = await response.json<{ result: { structuredContent: Snapshot & { timedOut?: boolean } } }>();
+      return message.result.structuredContent;
+    }
+    const before = await call('get_state', { room, token });
+    const after = await call('wait_for_change', { room, token, after: before.view.revision, timeoutMs: 400 });
+    expect(after.timedOut).toBe(true);
+    expect(after.view).toEqual(before.view);
+    expect(Date.now() - after.serverTime).toBeLessThan(150);
   });
 
   it('enforces a rolling limit and a maximum of three open rooms', async () => {

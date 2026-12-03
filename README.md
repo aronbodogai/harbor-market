@@ -18,7 +18,7 @@ The local game-local connector is registered in .mcp.json. With MCP_DEV_LOGIN se
 
 For example, npm run game-local -- get_rules locale=en reads the written rules. After the host enables MCP agents, an agent calls join_room with room and name, keeps the returned token private, and uses get_state, submit_offer or pass, and wait_for_change. Dotted CLI inputs such as offer.buyer=ferry and offer.quantity=2 describe an offer.
 
-In a player view, self.accepted confirms a decision. A null self.offer means the player passed or withdrew. Use view.terms for the current buyer caps and priorities, and match seat IDs against view.seats to display names. An unchanged wait reply includes timedOut and the same revision.
+In a player view, self.accepted confirms a decision. A null self.offer means the player passed or withdrew, and the player can still submit an offer before the deadline. Use view.terms for the current buyer caps and priorities, and match seat IDs against view.seats to display names. An unchanged wait reply includes timedOut, the same revision, and the time of the reply in serverTime.
 
 Finished matches can be exported from the host view. The export contains final selections, public transitions and scores. The TypeScript engine can reproduce the settlements using replaySettlements.
 

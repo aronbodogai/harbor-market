@@ -39,7 +39,7 @@ async function exchange(env: Env, auth: Credentials, options: SocketOptions = {}
     };
     const disconnected = () => finish(failure('CONNECTION_LOST'));
     const timer = setTimeout(() => {
-      if (last && options.after !== undefined) finish({ ...last, timedOut: true });
+      if (last && options.after !== undefined) finish({ ...last, serverTime: Date.now(), timedOut: true });
       else disconnected();
     }, options.timeoutMs ?? 4000);
     socket.addEventListener('message', event => {
@@ -111,7 +111,8 @@ export async function handleMcp(request: Request, env: Env, actor: string, local
     { ...actions.choose.pick({ day: true }).shape, offer: actions.choose.shape.offer.unwrap() },
     ({ day, offer }, seq) => ({ type: 'choose', day, offer, seq }));
   const pass = ({ day }: { day: number }, seq: number): Action => ({ type: 'choose', day, offer: null, seq });
-  register('pass', 'Privately pass for the indicated day.', actions.choose.pick({ day: true }).shape, pass);
+  register('pass', 'Privately pass for the indicated day. You can still submit an offer until the deadline.',
+    actions.choose.pick({ day: true }).shape, pass);
   register('withdraw_offer', 'Withdraw your offer for the indicated day. You can still submit a new offer until the deadline.',
     actions.choose.pick({ day: true }).shape, pass);
   register('start_game', 'Host only. Lock the roster and start day one.', {}, (_, seq) => ({ type: 'start', seq }));
